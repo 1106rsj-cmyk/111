@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Romance Visual Novel</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #222;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    #game {
+        width: 60%;
+        margin: 40px auto;
+        padding: 20px;
+        background: #333;
+        border-radius: 10px;
+    }
+    .choices button {
+        display: block;
+        width: 100%;
+        margin: 6px 0;
+        padding: 10px;
+        font-size: 16px;
+        background: #555;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .choices button:hover {
+        background: #777;
+    }
+</style>
+</head>
+<body>
+
+<div id="game">
+    <h2>Romance Visual Novel</h2>
+    <div id="text"></div>
+    <div class="choices" id="choices"></div>
+</div>
+
+<script>
+let text = document.getElementById("text");
+let choices = document.getElementById("choices");
+
+function show(textContent, options = []) {
+    text.innerHTML = textContent;
+    choices.innerHTML = "";
+
+    options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt.label;
+        btn.onclick = opt.action;
+        choices.appendChild(btn);
+    });
+}
+
+// ------- STORY START -------
+function start() {
+    show(`
+        <p>Another quiet afternoon at the university.</p>
+        <p>You sit alone in an empty classroom.</p>
+        <p>A girl enters the room, walking toward you.</p>
+        <p><b>Luna:</b> “Um… excuse me. Are you You?”</p>
+        <p><b>You:</b> “Yes. Do we know each other?”</p>
+        <p><b>Luna:</b> “I'm Luna. We're in the same literature class.”</p>
+        <p><b>Luna:</b> “I wanted to ask you something… Can we talk for a moment?”</p>
+    `,
+    [
+        { label: "Sure, what's up?", action: routeFriendly },
+        { label: "I'm a bit busy right now...", action: routeDistant }
+    ]);
+}
+
+function routeFriendly() {
+    show(`
+        <p><b>Luna:</b> “Thank you. I’m glad you said yes.”</p>
+        <p><b>Luna:</b> “I read your essay last week. It was really good.”</p>
+        <p><b>You:</b> “Oh, thanks. I didn’t expect anyone to read it.”</p>
+        <p><b>Luna:</b> “Would you… like to work on the final assignment together?”</p>
+    `,
+    [
+        { label: "Yes, I'd like that.", action: goodEnd },
+        { label: "Maybe another time.", action: neutralEnd }
+    ]);
+}
+
+function routeDistant() {
+    show(`
+        <p><b>Lun
